@@ -1,3 +1,4 @@
+
 name: Build STANDTERRA APK
 
 on:
@@ -21,16 +22,17 @@ jobs:
             git zip unzip openjdk-17-jdk \
             python3-pip python3-setuptools \
             autoconf libtool pkg-config \
-            zlib1g-dev libncurses5-dev libncursesw5-dev \
-            libtinfo6 cmake libffi-dev libssl-dev
+            zlib1g-dev libncurses5-dev libtinfo6 \
+            cmake libffi-dev libssl-dev
 
       - name: Install Buildozer
         run: |
-          python3 -m pip install --user --upgrade pip
-          python3 -m pip install --user buildozer cython==0.29.36
+          python3 -m pip install --user --upgrade pip --break-system-packages
+          python3 -m pip install --user buildozer --break-system-packages
 
       - name: Build APK
         run: |
+          cd main
           export PATH="$HOME/.local/bin:$PATH"
           buildozer android debug
 
@@ -38,4 +40,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: STANDTERRA-APK
-          path: bin/*.apk
+          path: main/bin/*.apk
